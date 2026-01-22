@@ -53,8 +53,7 @@ function App() {
 
   const openProductModal = (type, product) => {
     setModalType(type);
-    setTemplateProduct((pre) => ({
-      ...pre,
+    setTemplateProduct(() => ({
       ...product,
     }));
     productModalRef.current.show();
@@ -84,7 +83,7 @@ function App() {
 
   const getProducts = async () => {
     try {
-      const response = await axios.get(`${VITE_API_BASE}/api/${VITE_API_PATH}/products`);
+      const response = await axios.get(`${VITE_API_BASE}/api/${VITE_API_PATH}/admin/products`);
       setProducts(response.data.products);
     } catch (err) {
       alert("無法取得產品列表" + err.response.data.message);
@@ -171,9 +170,10 @@ function App() {
   const handleRemoveImage = (index) => {
     setTemplateProduct((pre) => {
       const newImage = [...pre.imagesUrl];
-      if (newImage.length > 1) {
-        newImage.splice(index, 1);
-      }
+      newImage.pop();
+      // if (newImage.length > 1) {
+      //   newImage.splice(index, 1);
+      // }
       return {
         ...pre,
         imagesUrl: newImage,
@@ -369,7 +369,7 @@ function App() {
                       </label>
                       <input
                         id="imageUrl"
-                        type="text"
+                        type="url"
                         className="form-control"
                         placeholder="請輸入圖片網址"
                         value={templateProduct.imageUrl}
@@ -388,7 +388,7 @@ function App() {
                               輸入圖片網址
                             </label>
                             <input
-                              type="text"
+                              type="url"
                               className="form-control"
                               placeholder={`請輸入圖片網址 ${index + 1}`}
                               value={url}
